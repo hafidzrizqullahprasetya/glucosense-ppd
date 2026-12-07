@@ -1,0 +1,152 @@
+{
+  "model_name": "SVM (RBF)",
+  "pipeline_steps": [
+    "StandardScaler",
+    "CalibratedClassifierCV"
+  ],
+  "best_params": {
+    "model__estimator__C": 5.0,
+    "model__estimator__gamma": "scale"
+  },
+  "feature_names": [
+    "Age",
+    "Gender",
+    "Polyuria",
+    "Polydipsia",
+    "sudden weight loss",
+    "weakness",
+    "Polyphagia",
+    "Genital thrush",
+    "visual blurring",
+    "Itching",
+    "Irritability",
+    "delayed healing",
+    "partial paresis",
+    "muscle stiffness",
+    "Alopecia",
+    "Obesity"
+  ],
+  "feature_count": 16,
+  "target_classes": {
+    "0": "Negative",
+    "1": "Positive"
+  },
+  "decision_threshold": 0.5,
+  "dataset_stats": {
+    "raw_rows": 520,
+    "dedup_rows": 251,
+    "duplicates_removed": 269,
+    "positive_count": 173,
+    "negative_count": 78,
+    "n_train": 175,
+    "n_test": 76
+  },
+  "metrics": {
+    "model": "SVM (RBF)",
+    "cv_f1": 0.9673,
+    "test_accuracy": 0.8684,
+    "test_precision": 0.9375,
+    "test_recall": 0.8654,
+    "test_f1": 0.9,
+    "test_roc_auc": 0.9519,
+    "confusion_matrix": [
+      [
+        21,
+        3
+      ],
+      [
+        7,
+        45
+      ]
+    ]
+  },
+  "model_comparison": [
+    {
+      "model": "Logistic Regression",
+      "cv_f1": 0.9334,
+      "test_accuracy": 0.8421,
+      "test_precision": 0.9348,
+      "test_recall": 0.8269,
+      "test_f1": 0.8776,
+      "test_roc_auc": 0.9391
+    },
+    {
+      "model": "Random Forest",
+      "cv_f1": 0.959,
+      "test_accuracy": 0.8553,
+      "test_precision": 0.9184,
+      "test_recall": 0.8654,
+      "test_f1": 0.8911,
+      "test_roc_auc": 0.9495
+    },
+    {
+      "model": "SVM (RBF)",
+      "cv_f1": 0.9673,
+      "test_accuracy": 0.8684,
+      "test_precision": 0.9375,
+      "test_recall": 0.8654,
+      "test_f1": 0.9,
+      "test_roc_auc": 0.9519
+    }
+  ],
+  "symptom_prevalence": {
+    "Polyuria": {
+      "positive_pct": 73.41,
+      "negative_pct": 6.41
+    },
+    "Polydipsia": {
+      "positive_pct": 69.36,
+      "negative_pct": 5.13
+    },
+    "sudden weight loss": {
+      "positive_pct": 53.76,
+      "negative_pct": 14.1
+    },
+    "weakness": {
+      "positive_pct": 68.21,
+      "negative_pct": 52.56
+    },
+    "Polyphagia": {
+      "positive_pct": 57.23,
+      "negative_pct": 23.08
+    },
+    "Genital thrush": {
+      "positive_pct": 32.37,
+      "negative_pct": 14.1
+    },
+    "visual blurring": {
+      "positive_pct": 50.87,
+      "negative_pct": 29.49
+    },
+    "Itching": {
+      "positive_pct": 49.71,
+      "negative_pct": 52.56
+    },
+    "Irritability": {
+      "positive_pct": 36.42,
+      "negative_pct": 10.26
+    },
+    "delayed healing": {
+      "positive_pct": 51.45,
+      "negative_pct": 46.15
+    },
+    "partial paresis": {
+      "positive_pct": 56.65,
+      "negative_pct": 17.95
+    },
+    "muscle stiffness": {
+      "positive_pct": 42.77,
+      "negative_pct": 30.77
+    },
+    "Alopecia": {
+      "positive_pct": 29.48,
+      "negative_pct": 50.0
+    },
+    "Obesity": {
+      "positive_pct": 19.65,
+      "negative_pct": 12.82
+    }
+  },
+  "sklearn_version": "1.9.1",
+  "trained_at": "2026-12-07T08:19:54+00:00"
+}
