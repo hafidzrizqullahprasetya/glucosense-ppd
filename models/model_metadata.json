@@ -38,6 +38,7 @@
     "duplicates_removed": 269,
     "positive_count": 173,
     "negative_count": 78,
+    "imbalance_ratio": 2.22,
     "n_train": 175,
     "n_test": 76
   },
@@ -47,6 +48,7 @@
     "test_accuracy": 0.8684,
     "test_precision": 0.9375,
     "test_recall": 0.8654,
+    "test_recall_negative": 0.875,
     "test_f1": 0.9,
     "test_roc_auc": 0.9519,
     "confusion_matrix": [
@@ -67,6 +69,7 @@
       "test_accuracy": 0.8421,
       "test_precision": 0.9348,
       "test_recall": 0.8269,
+      "test_recall_negative": 0.875,
       "test_f1": 0.8776,
       "test_roc_auc": 0.9391
     },
@@ -76,6 +79,7 @@
       "test_accuracy": 0.8553,
       "test_precision": 0.9184,
       "test_recall": 0.8654,
+      "test_recall_negative": 0.8333,
       "test_f1": 0.8911,
       "test_roc_auc": 0.9495
     },
@@ -85,10 +89,47 @@
       "test_accuracy": 0.8684,
       "test_precision": 0.9375,
       "test_recall": 0.8654,
+      "test_recall_negative": 0.875,
       "test_f1": 0.9,
       "test_roc_auc": 0.9519
     }
   ],
+  "balancing_comparison": [
+    {
+      "strategy": "SVM RBF (Baseline)",
+      "cv_f1": 0.9673,
+      "test_accuracy": 0.8684,
+      "test_recall_positive": 0.8654,
+      "test_recall_negative": 0.875,
+      "test_f1": 0.9,
+      "test_roc_auc": 0.9519,
+      "false_negatives": 7,
+      "false_positives": 3
+    },
+    {
+      "strategy": "SVM RBF (class_weight=balanced)",
+      "cv_f1": 0.9673,
+      "test_accuracy": 0.8684,
+      "test_recall_positive": 0.8654,
+      "test_recall_negative": 0.875,
+      "test_f1": 0.9,
+      "test_roc_auc": 0.9519,
+      "false_negatives": 7,
+      "false_positives": 3
+    },
+    {
+      "strategy": "SVM RBF + Train-Only Oversampling",
+      "cv_f1": 0.9673,
+      "test_accuracy": 0.8684,
+      "test_recall_positive": 0.8654,
+      "test_recall_negative": 0.875,
+      "test_f1": 0.9,
+      "test_roc_auc": 0.9535,
+      "false_negatives": 7,
+      "false_positives": 3
+    }
+  ],
+  "balancing_note": "Audit balancing bebas data leakage (class_weight='balanced' dan oversampling khusus X_train) menunjukkan CV F1 dan Confusion Matrix identik dengan SVM RBF standar; pipeline standar dipilih karena paling sederhana, portabel, dan tanpa dependensi custom class.",
   "symptom_prevalence": {
     "Polyuria": {
       "positive_pct": 73.41,
@@ -147,6 +188,12 @@
       "negative_pct": 12.82
     }
   },
+  "artifact_info": {
+    "file_name": "glucosense_model.joblib",
+    "size_kb": 14.01,
+    "sha256": "4e1aa1ecb35783490566cea451f7b936392248cf9551b16c30206cd093f7bbfe",
+    "scaler_n_samples_seen": 175
+  },
   "sklearn_version": "1.9.1",
-  "trained_at": "2026-12-07T08:19:54+00:00"
+  "trained_at": "2026-12-08T03:02:48+00:00"
 }
