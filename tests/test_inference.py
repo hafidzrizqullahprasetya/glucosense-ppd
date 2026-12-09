@@ -61,6 +61,14 @@ def test_predict_low_risk_patient() -> None:
     assert result["symptom_impacts"] == []
 
 
+def test_predict_medium_risk_patient() -> None:
+    result = predict_diabetes_risk(PRESET_PATIENTS["Risiko Sedang (Contoh Borderline)"])
+    assert 0.35 <= result["probability_positive"] < 0.65
+    assert result["risk_category"] == "Sedang"
+    assert result["active_symptom_count"] == 3
+    assert len(result["symptom_impacts"]) == 3
+
+
 def test_counterfactual_identifies_polyuria_and_polydipsia_as_positive_drivers() -> None:
     sample = dict(PRESET_PATIENTS["Kosong"])
     sample["Age"] = 50

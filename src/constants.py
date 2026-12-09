@@ -136,6 +136,14 @@ PRESET_PATIENTS: dict[str, dict[str, int | str]] = {
         "Alopecia": "Ya",
         "Obesity": "Ya",
     },
+    "Risiko Sedang (Contoh Borderline)": {
+        "Age": 45,
+        "Gender": "Male",
+        **{col: "Tidak" for col in SYMPTOM_COLUMNS},
+        "Polydipsia": "Ya",
+        "weakness": "Ya",
+        "Polyphagia": "Ya",
+    },
     "Risiko Rendah (Contoh Negatif)": {
         "Age": 28,
         "Gender": "Female",
