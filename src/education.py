@@ -19,7 +19,7 @@ from src.constants import SYMPTOM_CATALOG
 
 def render_medical_recommendations(result: dict[str, Any]) -> None:
     """Tampilkan rekomendasi tindak lanjut yang selaras dengan tiga kategori risiko."""
-    st.markdown("#### Rekomendasi Tindak Lanjut")
+    st.markdown("#### Saran Tindak Lanjut")
     risk_category = result.get("risk_category")
     if risk_category not in {"Tinggi", "Sedang", "Rendah"}:
         risk_category = "Tinggi" if result.get("prediction") == 1 else "Rendah"
@@ -27,107 +27,96 @@ def render_medical_recommendations(result: dict[str, Any]) -> None:
     if risk_category == "Tinggi":
         st.error(
             """
-            1. **Pemeriksaan Laboratorium Konfirmasi:** Segera lakukan pengecekan Gula Darah Puasa (GDP),
-               Gula Darah 2 Jam Post-Prandial (GD2PP), dan **HbA1c** di fasilitas kesehatan.
-            2. **Konsultasi Tenaga Medis:** Bawa daftar gejala yang dialami saat berkonsultasi dengan dokter.
-            3. **Langkah Awal Harian:** Batasi minuman atau makanan tinggi gula sederhana, cukupi kebutuhan cairan,
-               dan pantau perubahan berat badan serta pola buang air kecil.
+            1. Cek Gula Darah Puasa (GDP), Gula Darah 2 Jam Post-Prandial (GD2PP), dan HbA1c di fasilitas kesehatan.
+            2. Bawa daftar gejala yang dialami saat berkonsultasi dengan dokter.
+            3. Kurangi makanan atau minuman tinggi gula sederhana, cukupi cairan, dan pantau perubahan berat badan serta frekuensi buang air kecil.
             """,
             icon=":material/clinical_notes:",
         )
     elif risk_category == "Sedang":
         st.warning(
             """
-            1. **Pemantauan Gejala & Cek Berkala:** Jadwalkan pemeriksaan gula darah (GDP atau HbA1c) dalam
-               waktu dekat untuk memastikan kondisi metabolik secara objektif.
-            2. **Evaluasi Pola Hidup:** Kurangi asupan minuman manis dan karbohidrat olahan, serta tingkatkan
-               aktivitas fisik harian secara bertahap.
-            3. **Konsultasi Bila Menetap:** Apabila gejala klasik seperti poliuria atau polidipsia bertambah
-               atau tidak membaik, segera konsultasikan dengan tenaga kesehatan.
+            1. Jadwalkan cek gula darah (GDP atau HbA1c) dalam waktu dekat untuk memastikan kondisi.
+            2. Kurangi minuman manis serta karbohidrat olahan, dan tambah aktivitas fisik harian.
+            3. Periksa ke dokter bila gejala seperti sering buang air kecil atau rasa haus tidak membaik.
             """,
             icon=":material/monitor_heart:",
         )
     else:
         st.info(
             """
-            1. **Skrining Berkala:** Tetap lakukan pemeriksaan gula darah rutin minimal setahun sekali,
-               terutama jika memiliki riwayat keluarga diabetes.
-            2. **Pola Makan Seimbang:** Perbanyak konsumsi serat, sayur, dan batasi karbohidrat olahan.
-            3. **Aktivitas Fisik Rutin:** Upayakan olahraga aerobik intensitas sedang minimal 150 menit per minggu.
+            1. Cek gula darah minimal setahun sekali, terutama bila ada riwayat diabetes di keluarga.
+            2. Perbanyak serat dan sayur, serta batasi karbohidrat olahan.
+            3. Lakukan aktivitas aerobik intensitas sedang minimal 150 menit per minggu.
             """,
             icon=":material/health_and_safety:",
         )
 
     st.caption(
-        "**Disclaimer Medis:** GlucoSense merupakan alat bantu skrining awal berbasis *machine learning* "
-        "untuk keperluan edukasi atau akademik dan **bukan pengganti diagnosis dokter**."
+        "Catatan: GlucoSense adalah alat skrining awal untuk keperluan edukasi dan bukan pengganti diagnosis dokter."
     )
 
 
 def render_education_tab() -> None:
     """Tampilkan halaman ensiklopedia gejala dan panduan pencegahan Diabetes Melitus Tipe 2."""
-    st.subheader("Panduan Gejala & Edukasi Diabetes Melitus Tipe 2")
+    st.subheader("Edukasi Diabetes Tipe 2")
 
     with st.container(border=True):
         st.markdown(
             """
-            Diabetes Melitus Tipe 2 sering berkembang perlahan tanpa keluhan mencolok pada tahap awal.
-            Mengenali gejala klasik sejak dini membantu pasien memperoleh pemeriksaan laboratorium
-            dan intervensi gaya hidup sebelum komplikasi muncul.
+            Diabetes tipe 2 sering berkembang pelan tanpa gejala mencolok di awal.
+            Mengenali tandanya lebih cepat membantu pemeriksaan laboratorium dilakukan
+            sebelum komplikasi muncul.
 
-            Pada diabetes tipe 2, tubuh mulai kurang responsif terhadap insulin
-            (**resistensi insulin**). Pankreas awalnya berusaha memproduksi insulin lebih banyak,
-            tetapi secara bertahap kemampuan tersebut dapat menurun. Akibatnya, glukosa tidak dapat
-            masuk ke sel secara efisien dan kadar glukosa darah meningkat.
+            Pada kondisi ini, sel tubuh kurang merespons insulin (resistensi insulin).
+            Lama-kelamaan produksi insulin dari pankreas bisa menurun sehingga gula
+            menumpuk di darah.
             """
         )
 
     st.info(
-        "**Gejala Paling Berpengaruh dari Hasil Analisis Model:** "
-        "**Poliuria** (sering buang air kecil) dan **Polidipsia** (rasa haus berlebih) merupakan "
-        "dua indikator klinis dengan bobot prediksi paling tinggi pada dataset UCI.",
+        "Pada dataset UCI, poliuria (sering buang air kecil) dan polidipsia (sering haus) "
+        "adalah dua gejala dengan pengaruh terbesar terhadap hasil prediksi.",
         icon=":material/analytics:",
     )
 
     with st.container(border=True):
-        st.markdown("#### Faktor Risiko yang Perlu Diperhatikan")
+        st.markdown("#### Faktor Risiko")
         risk_col1, risk_col2 = st.columns(2, gap="medium")
         with risk_col1:
             st.markdown(
                 """
-                - Usia yang makin bertambah
-                - Riwayat diabetes pada keluarga dekat
-                - Obesitas atau berat badan berlebih
-                - Pola hidup kurang aktif dan duduk terlalu lama
+                - Usia makin bertambah
+                - Riwayat diabetes di keluarga dekat
+                - Berat badan berlebih atau obesitas
+                - Kurang aktivitas fisik dan terlalu lama duduk
                 """
             )
         with risk_col2:
             st.markdown(
                 """
-                - Kadar gula darah yang pernah tinggi
+                - Riwayat kadar gula darah tinggi
                 - Tekanan darah atau kolesterol tinggi
-                - Riwayat diabetes pada kehamilan
+                - Riwayat diabetes saat kehamilan
                 - Merokok atau pola makan tinggi gula dan lemak
                 """
             )
         st.caption(
-            "Memiliki satu atau lebih faktor risiko tidak berarti seseorang pasti memiliki "
-            "diabetes. Faktor risiko digunakan untuk menentukan siapa yang perlu skrining "
-            "lebih dini atau lebih berkala."
+            "Punya satu atau lebih faktor risiko bukan berarti pasti menderita diabetes, "
+            "tetapi menjadi pertimbangan untuk cek gula darah lebih rutin."
         )
 
-    st.markdown("#### Ensiklopedia 14 Gejala Klinis")
+    st.markdown("#### Daftar 14 Gejala")
     for item in SYMPTOM_CATALOG:
         with st.expander(f"{item['label']} ({item['group']})"):
-            st.write(f"**Nama Fitur Dataset:** `{item['column']}`")
-            st.write(f"**Penjelasan Klinis:** {item['description']}")
+            st.write(f"Fitur dataset: `{item['column']}`")
+            st.write(item["description"])
     st.caption(
-        "Age dan Gender merupakan variabel demografis pada model, bukan gejala klinis. "
-        "Keduanya membantu model membentuk perkiraan risiko bersama dengan 14 gejala."
+        "Age dan Gender dipakai sebagai data demografis bersama 14 gejala di atas."
     )
 
     st.divider()
-    st.markdown("#### Panduan Pencegahan Dasar")
+    st.markdown("#### Pencegahan Dasar")
     col1, col2, col3 = st.columns(3, gap="medium")
     with col1:
         with st.container(border=True):
@@ -136,8 +125,8 @@ def render_education_tab() -> None:
                 **Pola Makan**
                 - Batasi gula tambahan, minuman manis, dan makanan ultra-proses.
                 - Pilih sayur, buah utuh, kacang-kacangan, dan biji-bijian utuh.
-                - Sesuaikan porsi karbohidrat dan hindari makan berlebihan.
-                - Jaga waktu makan teratur dan kadar cairan tubuh.
+                - Jaga porsi karbohidrat agar tidak berlebihan.
+                - Makan teratur dan cukupi kebutuhan cairan.
                 """
             )
     with col2:
@@ -145,11 +134,10 @@ def render_education_tab() -> None:
             st.markdown(
                 """
                 **Aktivitas Fisik**
-                - Minimal 150 menit aktivitas sedang per minggu.
-                - Sebisa mungkin, sebar aktivitas sepanjang beberapa hari dalam seminggu.
+                - Lakukan minimal 150 menit aktivitas sedang per minggu.
+                - Sebar latihan di beberapa hari dalam seminggu.
                 - Kurangi duduk terlalu lama tanpa jeda gerak.
-                - Pilih aktivitas yang aman bagi kondisi tubuh dan konsultasikan terlebih dahulu
-                  jika memiliki gangguan jantung, kaki, mata, atau kebugaran terbatas.
+                - Sesuaikan intensitas dengan kondisi tubuh, terutama bila ada gangguan jantung, kaki, atau mata.
                 """
             )
     with col3:
@@ -157,10 +145,10 @@ def render_education_tab() -> None:
             st.markdown(
                 """
                 **Pemantauan Rutin**
-                - Cek Gula Darah Puasa (GDP) secara berkala.
-                - Tes GD2PP dapat dipertimbangkan sesuai indikasi tenaga kesehatan.
-                - Tes HbA1c dapat membantu menilai gambaran gula darah rata-rata sekitar 2 sampai 3 bulan.
-                - Konsultasi dokter bila gejala menetap atau hasil skrining memerlukan tindak lanjut.
+                - Cek Gula Darah Puasa (GDP) berkala.
+                - Tes GD2PP sesuai anjuran tenaga kesehatan.
+                - Tes HbA1c untuk melihat rata-rata gula darah 2 sampai 3 bulan terakhir.
+                - Konsultasi ke dokter bila gejala menetap.
                 """
             )
 
@@ -170,22 +158,20 @@ def render_education_tab() -> None:
         with st.container(border=True):
             st.markdown(
                 """
-                **GDP: Gula Darah Puasa**
+                **GDP (Gula Darah Puasa)**
 
-                Diperiksa setelah puasa sesuai instruksi fasilitas kesehatan.
-                Digunakan sebagai salah satu pemeriksaan penapisan atau diagnosis.
-                Interpretasi harus melihat standar laboratorium dan kondisi pengguna.
+                Diambil setelah puasa sesuai aturan fasilitas kesehatan.
+                Dipakai untuk penapisan dan diagnosis bersama standar laboratorium.
                 """
             )
     with exam2:
         with st.container(border=True):
             st.markdown(
                 """
-                **GD2PP: Gula Darah 2 Jam Post-Prandial**
+                **GD2PP (2 Jam Post-Prandial)**
 
-                Diperiksa sekitar 2 jam setelah makanan atau tes beban glukosa
-                sesuai prosedur tenaga kesehatan. Hasil tidak dapat dipahami
-                hanya dari angka tanpa konteks pemeriksaan.
+                Diambil sekitar 2 jam setelah makan atau tes beban glukosa.
+                Pembacaannya perlu dilihat bersama prosedur pemeriksaan yang dipakai.
                 """
             )
     with exam3:
@@ -194,68 +180,56 @@ def render_education_tab() -> None:
                 """
                 **HbA1c**
 
-                Menggambarkan kadar gula darah rata-rata dalam periode kurang lebih
-                2 sampai 3 bulan terakhir. Pemeriksaan dan interpretasi dilakukan melalui
-                laboratorium serta tenaga medis.
+                Menunjukkan rata-rata kadar gula darah dalam 2 sampai 3 bulan terakhir.
+                Pemeriksaan dan interpretasinya dilakukan oleh tenaga medis.
                 """
             )
 
     st.warning(
-        "Angka ambang diagnosis dapat berbeda menurut jenis pemeriksaan, kondisi klinis, "
-        "dan pedoman fasilitas kesehatan. GlucoSense tidak menentukan diagnosis "
-        "dan tidak menyediakan ambang diagnosis sendiri.",
+        "Ambang diagnosis bisa berbeda menurut jenis tes dan pedoman fasilitas kesehatan. "
+        "GlucoSense tidak menentukan diagnosis.",
         icon=":material/info:",
     )
 
     st.divider()
-    st.markdown("#### FAQ dan Panduan Membaca Hasil Skrining")
+    st.markdown("#### Pertanyaan Umum")
 
     with st.expander("Apa arti hasil Positive?"):
         st.write(
-            "Hasil Positive berarti model mendeteksi pola input yang lebih mirip dengan "
-            "data pasien diabetes pada dataset pelatihan. Ini adalah sinyal untuk "
-            "melakukan pemeriksaan lanjutan dan bukan diagnosis diabetes."
+            "Pola gejala yang diisi lebih mirip dengan data pasien diabetes di dataset latih. "
+            "Ini tanda untuk melakukan pemeriksaan lanjutan, bukan diagnosis."
         )
 
     with st.expander("Apa arti hasil Negative?"):
         st.write(
-            "Hasil Negative berarti model tidak mendeteksi pola risiko yang cukup kuat "
-            "dari input saat ini. Hasil ini tidak meniadakan kemungkinan diabetes, "
-            "terutama jika gejala terus muncul atau faktor risiko tinggi."
+            "Model tidak melihat pola risiko yang cukup kuat dari input saat ini. "
+            "Kemungkinan diabetes tetap ada bila gejala berlanjut atau faktor risiko tinggi."
         )
 
     with st.expander("Apakah probabilitas model sama dengan risiko medis?"):
         st.write(
-            "Probabilitas yang ditampilkan merupakan estimasi berdasarkan pola data "
-            "dataset dan bukan hasil pemeriksaan laboratorium atau penilaian dokter. "
-            "Probabilitas juga tidak memprediksi kepastian seseorang mengalami "
-            "diabetes pada waktu tertentu."
+            "Tidak. Angka probabilitas adalah estimasi dari pola dataset, "
+            "bukan hasil pemeriksaan laboratorium atau penilaian dokter."
         )
 
-    with st.expander("Mengapa perubahan satu atau beberapa gejala dapat mengubah hasil?"):
+    with st.expander("Mengapa mengubah satu gejala bisa mengubah hasil?"):
         st.write(
-            "Model mempelajari hubungan statistik antara seluruh 16 fitur, sehingga "
-            "hasil dapat berubah ketika usia, jenis kelamin, atau gejala diinput berbeda. "
-            "Ini bukan bukti bahwa satu gejala sendiri menyebabkan atau meniadakan "
-            "diabetes."
+            "Model menghitung kombinasi dari seluruh 16 fitur sekaligus, jadi perubahan "
+            "pada usia, jenis kelamin, atau satu gejala bisa menggeser skor."
         )
 
-    with st.expander("Apakah GlucoSense dapat menggantikan dokter atau pemeriksaan lab?"):
+    with st.expander("Apakah GlucoSense bisa menggantikan dokter atau tes lab?"):
         st.write(
-            "Tidak. Diagnosis memerlukan penilaian tenaga kesehatan, riwayat pemeriksaan, "
-            "pemeriksaan fisik, dan hasil laboratorium yang sesuai. GlucoSense hanya "
-            "alat skrining awal untuk tujuan edukasi dan akademik."
+            "Tidak. Diagnosis butuh pemeriksaan fisik, riwayat medis, dan hasil laboratorium. "
+            "GlucoSense hanya dipakai untuk skrining awal dan keperluan edukasi."
         )
 
-    with st.expander("Apa saja batasan model machine learning ini?"):
+    with st.expander("Apa batasan model machine learning ini?"):
         st.write(
-            "Model dilatih dari dataset tertentu yang memiliki keterbatasan jumlah sampel, "
-            "profil populasi, dan kondisi pengumpulan data. Model dapat menghasilkan "
-            "hasil positif palsu atau negatif palsu. Hasilnya tidak boleh digunakan "
-            "sendiri untuk mengambil keputusan diagnosis atau pengobatan."
+            "Model dilatih dari jumlah sampel terbatas dengan profil populasi tertentu, "
+            "sehingga tetap bisa menghasilkan positif palsu atau negatif palsu."
         )
 
     st.caption(
-        "**Disclaimer Medis:** Informasi di halaman ini bersifat edukatif dan bukan pengganti "
-        "nasihat, diagnosis, atau pengobatan dari tenaga kesehatan profesional."
+        "Informasi di halaman ini bersifat edukatif dan bukan pengganti diagnosis atau pengobatan dokter."
     )

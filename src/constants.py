@@ -44,13 +44,13 @@ SYMPTOM_CATALOG: list[dict[str, str]] = [
         "column": "sudden weight loss",
         "label": "Penurunan Berat Badan Mendadak",
         "group": "Gejala Sistemik & Energi",
-        "description": "Berat badan turun tanpa diet karena tubuh memecah lemak dan otot sebagai energi alternatif.",
+        "description": "Berat badan turun tanpa diet karena tubuh memecah lemak dan otot untuk energi.",
     },
     {
         "column": "weakness",
         "label": "Tubuh Terasa Lemas / Lelah",
         "group": "Gejala Sistemik & Energi",
-        "description": "Kelelahan fisik akibat glukosa tidak dapat masuk secara optimal ke dalam sel tubuh.",
+        "description": "Kelelahan fisik karena glukosa tidak masuk dengan baik ke sel tubuh.",
     },
     {
         "column": "visual blurring",

@@ -55,7 +55,7 @@ def render_risk_gauge(probability_positive: float, risk_category: str | None = N
             title={
                 "text": (
                     "Skor Risiko Diabetes<br>"
-                    f"<span style='font-size:12px;color:#445A55'>Kategori: {category} (Ambang Keputusan: 50%)</span>"
+                    f"<span style='font-size:12px;color:#445A55'>Kategori: {category} (ambang 50%)</span>"
                 ),
                 "font": {"size": 15, "family": "Plus Jakarta Sans, sans-serif", "color": "#0F1F1C"},
             },
@@ -97,7 +97,7 @@ def render_risk_gauge(probability_positive: float, risk_category: str | None = N
         config=PLOTLY_CONFIG,
         alt=f"Skor risiko diabetes sebesar {prob_pct:.2f}% dengan kategori {category}",
     )
-    st.caption("Zona risiko: Rendah (<35%), Sedang (35 sampai 64,9%), Tinggi (65% atau lebih).")
+    st.caption("Rendah <35%, Sedang 35 sampai 64,9%, Tinggi 65% atau lebih.")
 
 
 def _compute_group_prevalence(
@@ -230,29 +230,29 @@ def render_symptom_radar(
 
 def _render_risk_banner(pred: int, risk_category: str) -> None:
     """Render banner status risiko dengan warna notifikasi dan keterangan sesuai kategori risiko."""
-    status_label = "POSITIF" if pred == 1 else "NEGATIF"
-    title = f"TERDETEKSI RISIKO {status_label} (Kategori Risiko: {risk_category})"
+    status_label = "Positif" if pred == 1 else "Negatif"
+    title = f"Hasil {status_label} (Risiko {risk_category})"
 
     descriptions = {
         ("Tinggi", 1): (
-            "Model mengindikasikan pola gejala yang mengarah pada risiko tinggi Diabetes Melitus Tipe 2. "
-            "Disarankan segera melakukan pemeriksaan laboratorium konfirmasi."
+            "Pola gejala mengarah ke risiko tinggi diabetes tipe 2. "
+            "Sebaiknya segera cek gula darah di laboratorium."
         ),
         ("Sedang", 1): (
-            "Model mendeteksi pola gejala pada kategori risiko sedang (mendekati ambang batas). "
-            "Disarankan berkonsultasi dengan tenaga medis dan melakukan pemeriksaan gula darah konfirmasi."
+            "Pola gejala berada di kategori risiko sedang (mendekati ambang batas). "
+            "Sebaiknya konsultasi ke dokter dan cek gula darah."
         ),
         ("Sedang", 0): (
-            "Prediksi kelas saat ini negatif, namun pola gejala berada pada kategori risiko sedang. "
-            "Disarankan tetap memantau gejala yang muncul dan melakukan pemeriksaan gula darah berkala."
+            "Prediksi kelas negatif, tetapi skor risiko masuk kategori sedang. "
+            "Pantau gejala dan cek gula darah berkala."
         ),
         ("Rendah", 0): (
-            "Pola gejala yang dilaporkan saat ini berada pada kategori risiko rendah."
+            "Pola gejala yang diisi masuk kategori risiko rendah."
         ),
     }
     body = descriptions.get(
         (risk_category, pred),
-        f"Pola gejala yang dilaporkan saat ini berada pada kategori risiko {risk_category.lower()}.",
+        f"Pola gejala yang diisi masuk kategori risiko {risk_category.lower()}.",
     )
 
     alert_config = {
@@ -267,7 +267,7 @@ def _render_risk_banner(pred: int, risk_category: str) -> None:
 def render_diagnosis_result(result: dict[str, Any], metadata: dict[str, Any]) -> None:
     """Tampilkan ringkasan hasil diagnosa lengkap beserta visualisasi dan kontribusi gejala."""
     st.divider()
-    st.subheader("Hasil Evaluasi Risiko Klinis")
+    st.subheader("Hasil Skrining")
 
     pred = result["prediction"]
     prob_pos = result["probability_positive"]
@@ -293,24 +293,23 @@ def render_diagnosis_result(result: dict[str, Any], metadata: dict[str, Any]) ->
         with st.container(border=True):
             render_symptom_radar(result, metadata)
 
-    with st.expander("Rincian Gejala Aktif & Kontribusi terhadap Skor Risiko", expanded=True):
+    with st.expander("Gejala Aktif dan Pengaruhnya ke Skor", expanded=True):
         active = result["active_symptoms"]
         if not active:
-            st.info("Tidak ada gejala klinis positif yang dilaporkan pada skrining ini.")
+            st.info("Tidak ada gejala positif yang dipilih.")
         else:
             prevalence = metadata.get("symptom_prevalence", {})
             impacts = result.get("symptom_impacts", [])
             if impacts:
                 st.caption(
-                    "Diurutkan berdasarkan estimasi kontribusi marginal tiap gejala terhadap "
-                    "probabilitas risiko positif pasien saat ini (analisis counterfactual)."
+                    "Diurutkan dari gejala yang paling besar menaikkan skor risiko (uji counterfactual)."
                 )
                 rows_html = []
                 for item in impacts:
                     col = item["column"]
                     prev_pos = prevalence.get(col, {}).get("positive_pct")
                     prev_text = (
-                        f"Muncul pada {prev_pos:.1f}% pasien positif di dataset"
+                        f"Ada di {prev_pos:.1f}% pasien positif"
                         if prev_pos is not None
                         else item["group"]
                     )
@@ -575,7 +574,7 @@ def render_model_and_data_overview(
     metrics = metadata.get("metrics", {})
     stats = metadata.get("dataset_stats", {})
 
-    st.subheader("Evaluasi Data Uji & Audit Pipeline")
+    st.subheader("Evaluasi Model")
     k1, k2, k3, k4 = st.columns(4)
     k1.metric("Test Accuracy", f"{metrics.get('test_accuracy', 0) * 100:.2f}%")
     k2.metric("Test Precision", f"{metrics.get('test_precision', 0) * 100:.2f}%")
@@ -585,7 +584,7 @@ def render_model_and_data_overview(
     comparison = metadata.get("model_comparison", [])
     if comparison:
         with st.container(border=True):
-            st.markdown("#### Perbandingan Kandidat Model")
+            st.markdown("#### Perbandingan Model")
             st.dataframe(
                 _format_comparison_df(comparison),
                 width="stretch",
@@ -596,7 +595,7 @@ def render_model_and_data_overview(
     balancing = metadata.get("balancing_comparison", [])
     if balancing:
         with st.container(border=True):
-            st.markdown("#### Audit Penanganan Imbalanced Dataset (Khusus Data Latih)")
+            st.markdown("#### Uji Penanganan Kelas Tidak Seimbang (Data Latih)")
             st.dataframe(
                 _format_balancing_df(balancing),
                 width="stretch",
@@ -615,7 +614,7 @@ def render_model_and_data_overview(
     cm = metrics.get("confusion_matrix")
     prevalence = metadata.get("symptom_prevalence", {})
     if cm or prevalence:
-        st.markdown("#### Visualisasi Evaluasi Model & Prevalensi Gejala")
+        st.markdown("#### Confusion Matrix dan Prevalensi Gejala")
         c_cm, c_prev = st.columns([1, 1.35], gap="medium")
         with c_cm:
             if cm:
@@ -627,7 +626,7 @@ def render_model_and_data_overview(
                     _render_symptom_prevalence_chart(prevalence)
 
     if df_clean is not None:
-        st.markdown("#### Eksplorasi Dataset Terdeduplikasi")
+        st.markdown("#### Distribusi Dataset")
         c1, c2 = st.columns(2, gap="medium")
         with c1:
             with st.container(border=True):

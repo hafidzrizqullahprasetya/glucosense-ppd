@@ -2,13 +2,13 @@
 
 **Live Demo:** [glucosense-id.streamlit.app](https://glucosense-id.streamlit.app/)
 
-Aplikasi web berbasis **Streamlit** untuk **UAS Praktikum Penambangan Data (`SVPL261503`)**, D.4 Teknologi Rekayasa Perangkat Lunak, Sekolah Vokasi Universitas Gadjah Mada (**Kelompok 3, PL5A1**).
+Aplikasi web Streamlit untuk UAS Praktikum Penambangan Data (`SVPL261503`), D4 Kelompok 3.
 
-Aplikasi ini merupakan tahap *model deployment* dari proyek UTS GlucoSense dengan dataset *UCI Early Stage Diabetes Risk Prediction* (520 baris awal -> 251 sampel unik setelah deduplikasi, 16 fitur klinis) menggunakan pipeline **`StandardScaler` + `SVM (RBF)` terkalibrasi** (`C=5.0, gamma='scale'`, CV F1 `96.73%`, Test F1 `90.00%`, ROC-AUC `0.9519`).
+Aplikasi ini men-deploy model UTS GlucoSense dari dataset UCI Early Stage Diabetes Risk Prediction (520 baris awal menjadi 251 sampel unik setelah deduplikasi, 16 fitur) menggunakan pipeline `StandardScaler` + `SVM (RBF)` terkalibrasi (`C=5.0, gamma='scale'`, CV F1 `96.73%`, Test F1 `90.00%`, ROC-AUC `0.9519`).
 
 ## Anggota & Pembagian Modul
 
-Struktur kode dipisah per file agar setiap anggota dapat mengerjakan bagiannya secara paralel dengan minim konflik Git:
+Kode dipisah per file agar setiap anggota bisa bekerja paralel tanpa sering bentrok di Git:
 
 | Anggota | File / Area Tanggung Jawab | Fokus UAS |
 | :--- | :--- | :--- |
@@ -44,7 +44,7 @@ glucosense-ppd/
 
 ## Menjalankan Secara Lokal
 
-Pastikan Python 3.10–3.12 sudah terpasang.
+Pastikan Python 3.10 sampai 3.12 sudah terpasang.
 
 ```bash
 # 1. Clone repositori
@@ -95,6 +95,6 @@ pytest
    - **Branch:** `main`
    - **Main file path:** `app.py`
    - **Python version (Advanced settings):** `3.12`
-4. Klik **Deploy!** Streamlit Cloud akan otomatis memasang paket dari `requirements.txt` dan setiap `git push` ke `main` akan memperbarui aplikasi secara otomatis.
+4. Klik **Deploy**. Streamlit Cloud memasang paket dari `requirements.txt` dan memperbarui aplikasi setiap ada `git push` ke `main`.
 
-> **Catatan:** Jangan mengubah versi `scikit-learn` di `requirements.txt` tanpa menjalankan ulang `python train_model.py`, agar file `models/glucosense_model.joblib` tetap kompatibel.
+> Catatan: jangan ubah versi `scikit-learn` di `requirements.txt` tanpa menjalankan ulang `python train_model.py`, supaya `models/glucosense_model.joblib` tetap kompatibel.

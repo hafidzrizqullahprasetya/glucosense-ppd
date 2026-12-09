@@ -57,21 +57,21 @@ def render_preset_controls() -> None:
     """Menampilkan preset pasien dan tombol reset di sidebar."""
     init_form_state()
 
-    st.subheader("Preset Uji Cepat")
-    st.caption("Muat contoh profil pasien untuk simulasi dan demonstrasi singkat.")
+    st.subheader("Contoh Pasien")
+    st.caption("Isi formulir otomatis dari contoh kasus.")
 
     if PRESET_KEY not in st.session_state:
         st.session_state[PRESET_KEY] = "Kosong"
 
     preset_display = {
-        "Kosong": "Kosong (Default)",
+        "Kosong": "Kosong",
         "Risiko Tinggi (Contoh Positif)": "Risiko Tinggi (Positif)",
         "Risiko Sedang (Contoh Borderline)": "Risiko Sedang (Borderline)",
         "Risiko Rendah (Contoh Negatif)": "Risiko Rendah (Negatif)",
     }
 
     st.selectbox(
-        "Pilih contoh profil pasien:",
+        "Pilih contoh:",
         options=list(PRESET_PATIENTS.keys()),
         format_func=lambda opt: preset_display.get(opt, opt),
         key=PRESET_KEY,
@@ -94,10 +94,8 @@ def render_screening_form() -> tuple[bool, dict[str, Any] | None]:
     """Render form kuesioner 16 fitur klinis tanpa kartu bersarang."""
     init_form_state()
 
-    st.subheader("Formulir Skrining Gejala Klinis")
-    st.caption(
-        "Isi data demografis dan pilih Ya atau Tidak untuk setiap gejala klinis yang dialami saat ini."
-    )
+    st.subheader("Formulir Skrining")
+    st.caption("Isi usia, jenis kelamin, dan gejala yang sedang dialami.")
 
     groups = [
         "Gejala Osmotik (Trias)",
@@ -113,23 +111,23 @@ def render_screening_form() -> tuple[bool, dict[str, Any] | None]:
     with st.form("form_skrining_glucosense", border=False):
         answers: dict[str, Any] = {}
 
-        # Baris 1: Data Demografis (lebar penuh, 2 kolom seimbang)
+        # Baris 1: Data pasien (lebar penuh, 2 kolom seimbang)
         with st.container(border=True):
-            st.markdown('<div class="gs-section-head">Data Demografis Pasien</div>', unsafe_allow_html=True)
+            st.markdown('<div class="gs-section-head">Data Pasien</div>', unsafe_allow_html=True)
             demo_col1, demo_col2 = st.columns(2, gap="medium")
             with demo_col1:
                 answers["Age"] = st.number_input(
-                    "Usia Pasien (Tahun)",
+                    "Usia (tahun)",
                     min_value=1,
                     max_value=120,
                     step=1,
                     key=widget_key("Age"),
-                    help="Masukkan usia pasien dalam rentang 1 hingga 120 tahun.",
+                    help="Rentang 1 sampai 120 tahun.",
                 )
             with demo_col2:
                 gender_labels = {
-                    "Male": "Laki-laki (Male)",
-                    "Female": "Perempuan (Female)",
+                    "Male": "Laki-laki",
+                    "Female": "Perempuan",
                 }
                 answers["Gender"] = st.selectbox(
                     "Jenis Kelamin",
@@ -158,9 +156,8 @@ def render_screening_form() -> tuple[bool, dict[str, Any] | None]:
 
                 st.markdown(
                     '<div class="gs-trias-note">'
-                    "<strong>Catatan klinis:</strong> Poliuria dan Polidipsia adalah dua "
-                    "indikator dengan kontribusi prediksi paling dominan pada dataset UCI "
-                    "(prevalensi 73,4% dan 69,4% pada pasien positif)."
+                    "Di dataset UCI, poliuria (73,4%) dan polidipsia (69,4%) paling sering muncul "
+                    "pada pasien positif."
                     "</div>",
                     unsafe_allow_html=True,
                 )
@@ -196,7 +193,7 @@ def render_screening_form() -> tuple[bool, dict[str, Any] | None]:
                     )
 
         submitted = st.form_submit_button(
-            "Jalankan Analisis Prediksi Risiko",
+            "Analisis Risiko",
             width="stretch",
             type="primary",
         )

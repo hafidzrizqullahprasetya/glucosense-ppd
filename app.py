@@ -42,9 +42,9 @@ def _render_sidebar(metadata: dict, integrity: dict) -> None:
     integrity_ok = bool(integrity.get("ok"))
     integrity_dot_cls = "gs-integrity-dot" if integrity_ok else "gs-integrity-dot gs-integrity-dot--warn"
     integrity_text = (
-        f"Bebas data leakage ({scaler_seen} sampel latih)"
+        f"Fit di {scaler_seen} sampel latih"
         if integrity_ok
-        else "Perlu pemeriksaan ulang integritas artefak"
+        else "Integritas artefak perlu diperiksa"
     )
 
     with st.sidebar:
@@ -54,7 +54,7 @@ def _render_sidebar(metadata: dict, integrity: dict) -> None:
               {BRAND_LOGO_SVG}
               <div>
                 <div class="gs-sidebar-brand-title">GlucoSense</div>
-                <div class="gs-sidebar-brand-sub">Kelompok 3, D.4 TRPL SV UGM</div>
+                <div class="gs-sidebar-brand-sub">D4 Kelompok 3</div>
               </div>
             </div>
             """,
@@ -68,7 +68,7 @@ def _render_sidebar(metadata: dict, integrity: dict) -> None:
         st.markdown(
             f"""
             <div class="gs-sidebar-card">
-              <div class="gs-sidebar-card-title">Status Artefak Pipeline</div>
+              <div class="gs-sidebar-card-title">Artefak Model</div>
               <div class="gs-spec-row">
                 <span class="gs-spec-label">Format</span>
                 <span class="gs-spec-val">Pipeline .joblib</span>
@@ -103,11 +103,10 @@ def _render_hero_header(metadata: dict) -> None:
     st.markdown(
         f"""
         <section class="gs-hero">
-          <h1 class="gs-hero-title">GlucoSense: Skrining Dini Risiko Diabetes Melitus Tipe 2</h1>
+          <h1 class="gs-hero-title">GlucoSense: Skrining Risiko Diabetes Tipe 2</h1>
           <p class="gs-hero-desc">
-            Alat bantu penapisan awal berbasis pipeline <strong>StandardScaler + SVM (RBF)</strong>
-            dari 16 fitur demografis dan gejala klinis untuk memetakan tingkat risiko secara
-            transparan sebelum pemeriksaan laboratorium konfirmasi.
+            Skrining awal risiko diabetes tipe 2 dari 16 fitur usia, jenis kelamin, dan gejala
+            menggunakan StandardScaler + SVM (RBF). Hasil ini bukan pengganti pemeriksaan laboratorium.
           </p>
           <div class="gs-hero-meta">
             <div class="gs-meta-item">
@@ -150,9 +149,9 @@ def main() -> None:
 
     tab_screening, tab_model, tab_education = st.tabs(
         [
-            "Skrining Klinis",
-            "Info Model & Data",
-            "Edukasi & Pencegahan",
+            "Skrining",
+            "Model & Data",
+            "Edukasi",
         ]
     )
 
@@ -160,7 +159,7 @@ def main() -> None:
         submitted, raw_input = render_screening_form()
         if submitted and raw_input is not None:
             try:
-                with st.spinner("Menjalankan inferensi pipeline SVM dan menghitung kontribusi gejala..."):
+                with st.spinner("Menghitung skor risiko..."):
                     result = predict_diabetes_risk(raw_input, model=model, metadata=metadata)
             except ValueError as exc:
                 st.error(f"Input skrining tidak valid: {exc}")
@@ -173,12 +172,9 @@ def main() -> None:
             st.markdown(
                 """
                 <div class="gs-empty-state">
-                  <p class="gs-empty-title">Belum ada hasil analisis yang ditampilkan</p>
+                  <p class="gs-empty-title">Belum ada hasil analisis</p>
                   <p class="gs-empty-body">
-                    Lengkapi usia, jenis kelamin, dan 14 gejala klinis pada formulir di atas, atau gunakan
-                    <strong>Preset Uji Cepat</strong> di panel samping, lalu tekan
-                    <strong>Jalankan Analisis Prediksi Risiko</strong> untuk melihat skor risiko,
-                    profil gejala, dan rekomendasi tindak lanjut.
+                    Isi formulir di atas atau pilih contoh pasien di sidebar, lalu klik Analisis Risiko.
                   </p>
                 </div>
                 """,
