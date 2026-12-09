@@ -62,20 +62,24 @@ html, body, [class*="css"], .stApp {
 }
 
 header[data-testid="stHeader"] {
-  background: rgba(247, 249, 248, 0.92);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(220, 229, 226, 0.75);
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border-bottom: none !important;
+  height: 2.75rem !important;
 }
 
 [data-testid="stAppDeployButton"] {
   display: none;
 }
 
-/* Main container rhythm aligned harmoniously with sidebar brand */
+/* Main container: full-width responsive canvas with crisp 36px side gutters & unobstructed top margin */
 .stMainBlockContainer,
 section.main .block-container {
-  max-width: 1180px;
-  padding-top: 2.5rem !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-top: 2rem !important;
+  padding-left: 2.25rem !important;
+  padding-right: 2.25rem !important;
   padding-bottom: 3.5rem !important;
 }
 
@@ -216,6 +220,7 @@ summary:focus-visible {
 
 .gs-hero-title {
   margin: 0 !important;
+  padding: 0 !important;
   font-size: clamp(1.42rem, 2.15vw, 1.9rem) !important;
   font-weight: 700 !important;
   letter-spacing: -0.03em !important;
