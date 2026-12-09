@@ -119,7 +119,7 @@ input:focus-visible,
 select:focus-visible,
 [role="tab"]:focus-visible,
 [role="combobox"]:focus-visible,
-[data-testid="stRadio"] label:focus-within,
+[data-testid="stRadio"] label:has(input:focus-visible),
 summary:focus-visible {
   outline: 2px solid var(--gs-accent) !important;
   outline-offset: 2px !important;
@@ -396,19 +396,30 @@ summary:focus-visible {
   color: var(--gs-ink) !important;
 }
 
+[data-testid="stElementContainer"]:has([data-testid="stRadio"]),
+[data-testid="stRadio"] {
+  width: 100% !important;
+}
+
 [data-testid="stRadio"] [role="radiogroup"] {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 10px !important;
+  width: 100% !important;
 }
 
 [data-testid="stRadio"] [role="radiogroup"] label {
   background: var(--gs-canvas);
   border: 1px solid var(--gs-border);
   border-radius: 9px;
-  padding: 8px 16px !important;
+  padding: 8px 14px !important;
   min-height: 44px !important;
-  min-width: 72px;
+  width: 100% !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
   display: inline-flex !important;
   align-items: center !important;
+  justify-content: center !important;
   transition: border-color 160ms var(--gs-ease-expo), background-color 160ms var(--gs-ease-expo);
 }
 
