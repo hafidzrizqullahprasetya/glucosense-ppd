@@ -1,8 +1,8 @@
-# GlucoSense — Deteksi Dini Risiko Diabetes Melitus Tipe 2
+# GlucoSense: Deteksi Dini Risiko Diabetes Melitus Tipe 2
 
 **Live Demo:** [glucosense-id.streamlit.app](https://glucosense-id.streamlit.app/)
 
-Aplikasi web berbasis **Streamlit** untuk **UAS Praktikum Penambangan Data (`SVPL261503`)**, D.4 Teknologi Rekayasa Perangkat Lunak, Sekolah Vokasi Universitas Gadjah Mada — **Kelompok 3 (PL5A1)**.
+Aplikasi web berbasis **Streamlit** untuk **UAS Praktikum Penambangan Data (`SVPL261503`)**, D.4 Teknologi Rekayasa Perangkat Lunak, Sekolah Vokasi Universitas Gadjah Mada (**Kelompok 3, PL5A1**).
 
 Aplikasi ini merupakan tahap *model deployment* dari proyek UTS GlucoSense dengan dataset *UCI Early Stage Diabetes Risk Prediction* (520 baris awal -> 251 sampel unik setelah deduplikasi, 16 fitur klinis) menggunakan pipeline **`StandardScaler` + `SVM (RBF)` terkalibrasi** (`C=5.0, gamma='scale'`, CV F1 `96.73%`, Test F1 `90.00%`, ROC-AUC `0.9519`).
 
@@ -95,6 +95,6 @@ pytest
    - **Branch:** `main`
    - **Main file path:** `app.py`
    - **Python version (Advanced settings):** `3.12`
-4. Klik **Deploy!** — Streamlit Cloud akan otomatis memasang paket dari `requirements.txt` dan setiap `git push` ke `main` akan memperbarui aplikasi secara otomatis.
+4. Klik **Deploy!** Streamlit Cloud akan otomatis memasang paket dari `requirements.txt` dan setiap `git push` ke `main` akan memperbarui aplikasi secara otomatis.
 
 > **Catatan:** Jangan mengubah versi `scikit-learn` di `requirements.txt` tanpa menjalankan ulang `python train_model.py`, agar file `models/glucosense_model.joblib` tetap kompatibel.

@@ -95,20 +95,31 @@ p, li {
   line-height: 1.6;
 }
 
-/* Accessible focus ring & pointer affordance */
-button,
+/* Accessible focus ring & pointer / disabled affordance */
+a[href],
+button:not(:disabled),
 [role="tab"],
-[role="button"],
-[role="combobox"],
+[role="button"]:not([aria-disabled="true"]),
+[role="combobox"]:not([aria-disabled="true"]),
 [data-testid="stRadio"] label,
 summary {
   cursor: pointer !important;
 }
 
+button:disabled,
+[aria-disabled="true"],
+input:disabled {
+  cursor: not-allowed !important;
+  opacity: 0.55;
+}
+
+a[href]:focus-visible,
 button:focus-visible,
 input:focus-visible,
+select:focus-visible,
 [role="tab"]:focus-visible,
 [role="combobox"]:focus-visible,
+[data-testid="stRadio"] label:focus-within,
 summary:focus-visible {
   outline: 2px solid var(--gs-accent) !important;
   outline-offset: 2px !important;
@@ -209,6 +220,10 @@ summary:focus-visible {
   flex-shrink: 0;
 }
 
+.gs-integrity-dot--warn {
+  background: #B91C1C;
+}
+
 /* Editorial Clinical Header */
 .gs-hero {
   background: var(--gs-surface);
@@ -279,26 +294,32 @@ summary:focus-visible {
 }
 
 [data-testid="stTabs"] [role="tab"] {
-  min-height: 40px !important;
+  min-height: 44px !important;
   padding: 8px 18px !important;
   border-radius: 8px !important;
   font-weight: 600 !important;
   font-size: 0.9rem !important;
   color: var(--gs-ink-muted) !important;
-  border: none !important;
+  border: 1px solid transparent !important;
   background: transparent !important;
-  transition: background-color 180ms var(--gs-ease-expo), color 180ms var(--gs-ease-expo), box-shadow 180ms var(--gs-ease-expo);
+  box-shadow: none !important;
+  transition: background-color 180ms var(--gs-ease-expo), color 180ms var(--gs-ease-expo), border-color 180ms var(--gs-ease-expo);
+}
+
+[data-testid="stTabs"] [role="tab"]:focus,
+[data-testid="stTabs"] [role="tab"]:focus-visible {
+  box-shadow: none !important;
 }
 
 [data-testid="stTabs"] [role="tab"]:hover {
   color: var(--gs-ink) !important;
-  background: rgba(255, 255, 255, 0.65) !important;
+  background: rgba(255, 255, 255, 0.72) !important;
 }
 
 [data-testid="stTabs"] [role="tab"][aria-selected="true"] {
   background: var(--gs-surface) !important;
   color: var(--gs-accent) !important;
-  box-shadow: 0 1px 3px rgba(15, 31, 28, 0.08) !important;
+  border-color: var(--gs-border) !important;
 }
 
 [data-testid="stTabs"] .react-aria-SelectionIndicator,
@@ -376,16 +397,19 @@ summary:focus-visible {
 }
 
 [data-testid="stRadio"] [role="radiogroup"] {
-  gap: 8px !important;
+  gap: 10px !important;
 }
 
 [data-testid="stRadio"] [role="radiogroup"] label {
   background: var(--gs-canvas);
   border: 1px solid var(--gs-border);
   border-radius: 9px;
-  padding: 6px 14px !important;
-  min-height: 36px;
-  transition: border-color 160ms var(--gs-ease-expo), background-color 160ms var(--gs-ease-expo), transform 140ms var(--gs-ease-expo);
+  padding: 8px 16px !important;
+  min-height: 44px !important;
+  min-width: 72px;
+  display: inline-flex !important;
+  align-items: center !important;
+  transition: border-color 160ms var(--gs-ease-expo), background-color 160ms var(--gs-ease-expo);
 }
 
 [data-testid="stRadio"] [role="radiogroup"] label:hover {
@@ -403,14 +427,15 @@ summary:focus-visible {
   font-weight: 600 !important;
 }
 
-/* Primary & Secondary Buttons (44px tap target minimum) */
+/* Primary & Secondary Buttons: matte solid surfaces, zero colored glow, 44px min tap target */
 .stButton > button,
 [data-testid="stFormSubmitButton"] > button {
   min-height: 44px !important;
   border-radius: var(--gs-radius-control) !important;
   font-weight: 600 !important;
   font-size: 0.92rem !important;
-  transition: background-color 180ms var(--gs-ease-expo), border-color 180ms var(--gs-ease-expo), transform 150ms var(--gs-ease-expo), box-shadow 180ms var(--gs-ease-expo) !important;
+  box-shadow: none !important;
+  transition: background-color 180ms var(--gs-ease-expo), border-color 180ms var(--gs-ease-expo), transform 140ms var(--gs-ease-expo) !important;
 }
 
 .stButton > button[kind="secondary"] {
@@ -431,7 +456,6 @@ summary:focus-visible {
   background: var(--gs-accent) !important;
   border: 1px solid var(--gs-accent) !important;
   color: #FFFFFF !important;
-  box-shadow: 0 2px 6px rgba(11, 110, 102, 0.18);
 }
 
 [data-testid="stFormSubmitButton"] > button[kind="primaryFormSubmit"]:hover,
@@ -439,13 +463,11 @@ summary:focus-visible {
 .stButton > button[kind="primary"]:hover {
   background: var(--gs-accent-hover) !important;
   border-color: var(--gs-accent-hover) !important;
-  box-shadow: 0 4px 12px rgba(11, 110, 102, 0.24);
-  transform: translateY(-1px);
 }
 
 [data-testid="stFormSubmitButton"] > button:active,
 .stButton > button:active {
-  transform: translateY(0px) scale(0.995);
+  transform: scale(0.995);
 }
 
 /* KPI Metric cards */
@@ -530,8 +552,8 @@ summary:focus-visible {
   font-family: 'IBM Plex Mono', ui-monospace, monospace;
   font-size: 0.81rem;
   font-weight: 600;
-  padding: 3px 9px;
-  border-radius: 999px;
+  padding: 4px 8px;
+  border-radius: 6px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -568,28 +590,79 @@ summary:focus-visible {
   }
 }
 
-/* Mobile responsiveness polish */
-@media (max-width: 768px) {
+/* Tablet & small-laptop breakpoint (641px - 1080px): prevent cramped 3-column pileups */
+@media (max-width: 1080px) {
   .stMainBlockContainer,
   section.main .block-container {
-    padding-top: 2.75rem !important;
-    padding-left: 0.9rem !important;
-    padding-right: 0.9rem !important;
+    padding-top: 2rem !important;
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
   }
 
   .gs-hero {
-    padding: 18px 18px 16px 18px;
+    padding: 20px 22px 18px 22px;
+  }
+
+  .gs-hero-meta {
+    gap: 10px 20px;
+  }
+
+  [data-testid="stForm"] [data-testid="stHorizontalBlock"],
+  [data-testid="stMainBlockContainer"] [data-testid="stHorizontalBlock"] {
+    flex-wrap: wrap !important;
+  }
+
+  [data-testid="stForm"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+    min-width: 280px !important;
+    flex: 1 1 300px !important;
+  }
+
+  [data-testid="stMainBlockContainer"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+    min-width: 220px;
+  }
+}
+
+/* Mobile breakpoint (<= 640px): single stacked column, 1-row 3-tab grid, 44px tap targets */
+@media (max-width: 640px) {
+  .stMainBlockContainer,
+  section.main .block-container {
+    padding-top: 2.5rem !important;
+    padding-left: 0.9rem !important;
+    padding-right: 0.9rem !important;
+    padding-bottom: 2.5rem !important;
+  }
+
+  .gs-hero {
+    padding: 16px 16px 14px 16px;
+  }
+
+  .gs-hero-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
   }
 
   [data-testid="stTabs"] [role="tablist"] {
     width: 100%;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 4px !important;
   }
 
   [data-testid="stTabs"] [role="tab"] {
-    flex: 1 1 auto;
+    width: 100% !important;
     justify-content: center;
-    padding: 8px 10px !important;
-    font-size: 0.84rem !important;
+    text-align: center;
+    white-space: normal !important;
+    line-height: 1.25 !important;
+    padding: 8px 6px !important;
+    font-size: 0.78rem !important;
+  }
+
+  [data-testid="stForm"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"],
+  [data-testid="stMainBlockContainer"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+    min-width: 100% !important;
+    flex: 1 1 100% !important;
   }
 }
 </style>

@@ -39,9 +39,11 @@ def _render_sidebar(metadata: dict, integrity: dict) -> None:
     sha_short = str(artifact.get("sha256", ""))[:10] or "-"
     size_kb = artifact.get("size_kb")
     size_text = f"{size_kb:.1f} KB" if size_kb is not None else "-"
+    integrity_ok = bool(integrity.get("ok"))
+    integrity_dot_cls = "gs-integrity-dot" if integrity_ok else "gs-integrity-dot gs-integrity-dot--warn"
     integrity_text = (
         f"Bebas data leakage ({scaler_seen} sampel latih)"
-        if integrity.get("ok")
+        if integrity_ok
         else "Perlu pemeriksaan ulang integritas artefak"
     )
 
@@ -84,7 +86,7 @@ def _render_sidebar(metadata: dict, integrity: dict) -> None:
                 <span class="gs-spec-val">{sha_short}</span>
               </div>
               <div class="gs-integrity-row">
-                <span class="gs-integrity-dot" aria-hidden="true"></span>
+                <span class="{integrity_dot_cls}" aria-hidden="true"></span>
                 <span>{integrity_text}</span>
               </div>
             </div>
